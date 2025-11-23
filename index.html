@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Protegido - Teste</title>
+    <style>
+        body {
+            /* Fundo branco e centralização total do conteúdo */
+            background-color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            flex-direction: column;
+        }
+
+        /* 1. Tela de Login (o que aparece primeiro) */
+        #tela-login {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #campo-senha {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        #botao-entrar {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        #botao-entrar:hover {
+            background-color: #0056b3;
+        }
+
+        /* 2. Conteúdo Principal (a imagem) */
+        #conteudo-principal {
+            /* Inicialmente escondido */
+            display: none; 
+            max-width: 90%; 
+            max-height: 90vh;
+        }
+
+        #imagem-liberada {
+            /* Estilo para a imagem aparecer centralizada e responsiva */
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="tela-login">
+        <h2>Digite a Senha</h2>
+        <input type="password" id="campo-senha" maxlength="6" placeholder="******">
+        <button id="botao-entrar" onclick="verificarSenha()">Entrar</button>
+        <p style="margin-top: 10px; font-size: 0.8em; color: #666;">Dica: Senha de teste é 123456</p>
+    </div>
+
+    <div id="conteudo-principal">
+        <img 
+            id="imagem-liberada" 
+            src="https://i.pinimg.com/736x/3c/00/da/3c00da9025250c7829d151972d73638c.jpg" 
+            alt="Imagem de Teste"
+        >
+    </div>
+
+    <script>
+        // A senha de 6 números que você definiu
+        const SENHA_CORRETA = "142853"; 
+
+        // Elementos HTML
+        const telaLogin = document.getElementById('tela-login');
+        const conteudoPrincipal = document.getElementById('conteudo-principal');
+        const campoSenha = document.getElementById('campo-senha');
+
+        function verificarSenha() {
+            const senhaDigitada = campoSenha.value;
+
+            if (senhaDigitada === SENHA_CORRETA) {
+                // Senha correta:
+                
+                // 1. Esconde o campo de login
+                telaLogin.style.display = 'none';
+                
+                // 2. Mostra a imagem (conteúdo principal)
+                conteudoPrincipal.style.display = 'block';
+
+                // 3. Salva no navegador que o acesso foi liberado (para evitar pedir novamente)
+                localStorage.setItem('acessoLiberado', 'sim');
+
+            } else {
+                // Senha incorreta:
+                alert("Senha incorreta. Por favor, tente novamente.");
+                campoSenha.value = ''; // Limpa o campo
+            }
+        }
+        
+        // Função para permitir entrar no site apertando 'Enter'
+        campoSenha.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verificarSenha();
+            }
+        });
+
+        // Checa ao carregar a página se o acesso já foi liberado
+        (function verificarStatusInicial() {
+            if (localStorage.getItem('acessoLiberado') === 'sim') {
+                telaLogin.style.display = 'none';
+                conteudoPrincipal.style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>
